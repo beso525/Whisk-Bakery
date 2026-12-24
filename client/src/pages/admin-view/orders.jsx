@@ -2,7 +2,7 @@ import AdminOrderDetailsView from "@/components/admin-view/order-details";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dialog } from "@/components/ui/dialog";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Table, TableRow, TableHead, TableHeader, TableBody, TableCell } from "@/components/ui/table";
 import { getAllOrdersForAdmin, getOrderDetailsForAdmin, resetOrderDetails } from "@/store/auth-slice/admin/order-slice";
 import { useEffect, useState } from "react";
@@ -16,6 +16,7 @@ function AdminOrders() {
 
   function handleFetchOrderDetails(getOrderId) {
     dispatch(getOrderDetailsForAdmin(getOrderId))
+    setOpenDetailsDialog(true)
   }
 
   useEffect(() => {
@@ -23,10 +24,6 @@ function AdminOrders() {
   }, [dispatch])
 
 
-  useEffect(() => {
-    dispatch(getAllOrdersForAdmin());
-  }, [dispatch])
-  const isDialogOpen = orderDetails !== null;
 
   return (
     <Card>
@@ -65,16 +62,7 @@ function AdminOrders() {
                     </TableCell>
                     <TableCell>${list.totalAmount}</TableCell>
                     <TableCell>
-                      <Dialog
-                        open={openDetailsDialog}
-                        onOpenChange={() => {
-                          setOpenDetailsDialog(false)
-                          dispatch(resetOrderDetails())
-                        }}
-                        isOpen={isDialogOpen}>
-                        <Button onClick={() => handleFetchOrderDetails(list?._id)}>View Details</Button>
-                        <AdminOrderDetailsView orderDetails={orderDetails} />
-                      </Dialog>
+                      <Button onClick={() => handleFetchOrderDetails(list?._id)}>View Details</Button>
                     </TableCell>
                   </TableRow>
                   </>
@@ -84,6 +72,19 @@ function AdminOrders() {
             }
           </TableBody>
         </Table>
+        <Dialog
+          open={openDetailsDialog}
+          onOpenChange={(open) => {
+            setOpenDetailsDialog(open)
+            if (!open) {
+              dispatch(resetOrderDetails())
+            }
+          }}>
+          <DialogContent className="sm:max-w-[60vw] max-h-[75vh] overflow-y-auto">
+
+            <AdminOrderDetailsView orderDetails={orderDetails} />
+          </DialogContent>
+        </Dialog>
       </CardContent>
     </Card >
   )

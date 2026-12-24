@@ -58,8 +58,11 @@ const addProduct = async (req, res) => {
       totalStock
     } = req.body;
 
+    const imageUrl = cloudinaryResponse.secure_url;
+
+    const optimizedImageUrl = imageUrl.replace("/upload/", "/upload/f_auto,q_auto/");
     const newProduct = new Product({
-      image, title, description, category, dietary, unit, price, salePrice, totalStock
+      image: optimizedImageUrl, title, description, category, dietary, unit, price, salePrice, totalStock
     })
 
     await newProduct.save();

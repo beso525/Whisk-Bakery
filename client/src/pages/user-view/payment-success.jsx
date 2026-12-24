@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
+import { optimizeImage } from "@/lib/utils";
 import { getOrderDetails } from "@/store/shop/order-slice";
 import { CircleCheckBig } from "lucide-react";
 import { useEffect } from "react";
@@ -39,7 +40,7 @@ function PaymentSuccessPage() {
 
                 {orderDetails?.cartItems.map(item => <>
                   <div className="flex items-center gap-20 my-3">
-                    <img src={item.image} className="w-20 h-20 rounded-xl" />
+                    <img src={optimizeImage(item.image, 200)} className="w-20 h-20 rounded-xl" />
                     <p className="flex-2 text-lg">{item.title}</p>
                     <p className="flex-1 font-bold italic">{item.quantity} x ${item.salePrice > 0 ? item.salePrice : item.price}</p>
                   </div>

@@ -10,6 +10,7 @@ import { addToCart, getCart } from "@/store/shop/carts-slice";
 import { toast } from "sonner";
 import { useEffect } from "react";
 import { Badge } from "../ui/badge";
+import { optimizeImage } from "@/lib/utils";
 
 function ProductDetailsDialog({ open, setOpen, productDetails }) {
 
@@ -59,7 +60,7 @@ function ProductDetailsDialog({ open, setOpen, productDetails }) {
       <DialogContent className="grid grid-cols-2 gap-8 sm:p-12 max-w-[90v2] sm:max-w-[80vw] lg:max-w-[70vw]">
         <div className="relate overflow-hidden rounded-lg">
           <img
-            src={productDetails?.data?.image}
+            src={optimizeImage(productDetails?.data?.image, 1200)}
             alt={productDetails?.data?.title}
             width={600}
             height={600}

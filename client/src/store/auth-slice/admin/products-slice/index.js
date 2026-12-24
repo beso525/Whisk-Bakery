@@ -6,15 +6,56 @@ const initialState = {
   productList: []
 }
 
-export const displayFilteredProducts = createAsyncThunk('/products/displayFilteredProducts', 
-  async (filterParams) => {
-    const query = new URLSearchParams({
-      ...filterParams
-    })
-  const result = await api.get(
-    `/api/admin/products/get?${query}`);
-  return result?.data;
-})
+export const displayFilteredProducts = createAsyncThunk(
+  '/products/displayFilteredProducts', 
+  async (filterParams, { rejectWithValue }) => {
+    try {
+      const query = new URLSearchParams({ ...filterParams });
+      const result = await api.get(`/api/admin/products/get?${query}`);
+      
+      // Target the data node directly
+      const payload = result.data;
+
+      console.log(payload)
+      // Determine exactly where the array is hidden
+      let rawProducts = [];
+      if (Array.isArray(payload)) {
+        rawProducts = payload;
+      } else if (payload && Array.isArray(payload.products)) {
+        rawProducts = payload.products;
+      } else if (payload && Array.isArray(payload.data)) {
+        rawProducts = payload.data;
+      } else if (payload && typeof payload === 'object') {
+        // Fallback: look for any key inside the object that holds an array
+        const foundArray = Object.values(payload).find(val => Array.isArray(val));
+        if (foundArray) rawProducts = foundArray;
+      }
+
+      console.log(rawProducts)
+
+      // If we still can't find an array, fall back to an empty array to prevent app crashes
+      const optimizedProducts = rawProducts.map((product) => {
+        // Handle variations in schema naming keys
+        let imageUrl = product.image || product.imageUrl || product.img; 
+
+        if (imageUrl && typeof imageUrl === 'string' && imageUrl.includes('://cloudinary.com')) {
+          // Explicitly updates the string schema
+          imageUrl = imageUrl.replace('/upload/', '/upload/f_auto,q_auto/');
+        }
+
+        return {
+          ...product,
+          // Make sure this matches the exact key your frontend UI files read from (e.g., product.image)
+          image: imageUrl 
+        };
+      });
+      console.log(optimizedProducts);
+      return optimizedProducts;
+    } catch (error) {
+      return rejectWithValue(error.response?.data || error.message);
+    }
+  }
+);
 
 export const addNewProduct = createAsyncThunk('/products/addnewproduct', 
   async (formData) => {

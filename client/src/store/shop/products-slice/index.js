@@ -7,6 +7,12 @@ const initialState = {
   productDetails: null
 }
 
+const optimizedCloudinaryUrl = (url) => {
+  if (!url || !url.includes("://cloudinary.com")) return url;
+
+  return url.replace("/upload/", "/upload/f_auto/q_auto/w_600");
+}
+
 export const displayFilteredProducts = createAsyncThunk('/products/displayFilteredProducts', 
   async ({filterParams, sortParams}) => {
 

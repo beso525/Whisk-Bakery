@@ -3,10 +3,10 @@ import { Button } from "../ui/button";
 import { useDispatch, useSelector } from "react-redux";
 import { deleteCartItem, updateCartQty } from "@/store/shop/carts-slice";
 import { toast } from "sonner";
+import { optimizeImage } from "@/lib/utils";
 
 function CartContent({ cartItem }) {
 
-  const { user } = useSelector(state => state.auth);
   const dispatch = useDispatch();
   const { productList } = useSelector(state => state.shoppingProducts)
   const { cartItems } = useSelector(state => state.shoppingCart)
@@ -59,7 +59,7 @@ function CartContent({ cartItem }) {
   return (
     <div className="flex items-center space-x-4" >
       <img
-        src={cartItem?.image}
+        src={optimizeImage(cartItem?.image, 200)}
         alt={cartItem?.title}
         className="w-20 h-20 border-rounded object-cover" />
       <div className="flex-1">

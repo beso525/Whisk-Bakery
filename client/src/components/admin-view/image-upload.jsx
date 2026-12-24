@@ -90,7 +90,6 @@ function ImageUpload({
                     />
                   ) : (<FileIcon className="w-8 text-primary mr-2 h-8" />)}
                 </div>
-
                 <p className="text-sm font-medium">{imageFile.name}</p>
                 <Button
                   variant="ghost"

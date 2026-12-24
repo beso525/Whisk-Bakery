@@ -9,7 +9,7 @@ const initialState = {
 
 export const getAllOrdersForAdmin = createAsyncThunk('/orders/getAllOrdersForAdmin', 
   async() => {
-    const response = await api.get(`/api/admin/orders/get`);
+    const response = await api.get('/api/admin/orders/get');
     return response?.data;
 })
 

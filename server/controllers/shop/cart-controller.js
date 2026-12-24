@@ -5,7 +5,13 @@ const addToCart = async(req, res) => {
   try {
     const {productId, quantity} = req.body;
     const userId = req.user.id;
-    if (!userId || !productId || quantity < 1) {
+    if (!userId) {
+      return res.status(401).json({
+        succes: false,
+        message: "Invalid User Session"
+      })
+    } 
+    if (!productId || quantity < 1) {
       return res.status(400).json({
         success: false,
         message: 'Invalid data'
@@ -168,7 +174,14 @@ const deleteCartItem = async(req, res) => {
   try {
     const {productId} = req.params;
     const userId = req.user.id;
-    if (!userId || !productId) {
+    if (!userId) {
+      return res.status(401).json({
+        success: false,
+        message: "User not found"
+      })
+    }
+
+    if (!productId) {
       return res.status(404).json({
         success: false,
         message: "Product not found"

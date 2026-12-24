@@ -1,3 +1,4 @@
+import { optimizeImage } from "@/lib/utils";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardFooter } from "../ui/card";
 
@@ -9,7 +10,8 @@ function AdminProductTile(
       <div>
         <div className="relative">
           <img
-            src={product?.image}
+            src={optimizeImage(product?.image, 800)}
+            loading="lazy"
             alt={product?.title}
             className="w-full h-[300px] object-cover rounded-t-lg"
           />

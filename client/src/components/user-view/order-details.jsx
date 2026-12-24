@@ -3,6 +3,7 @@ import { DialogContent, DialogTitle } from "../ui/dialog";
 import { Label } from "../ui/label";
 import { Separator } from "../ui/separator";
 import { Badge } from "../ui/badge";
+import { optimizeImage } from "@/lib/utils";
 
 function UserOrderDetailsView({ orderDetails }) {
   const { user } = useSelector(state => state.auth)
@@ -54,7 +55,7 @@ function UserOrderDetailsView({ orderDetails }) {
                       <li className="flex gap-10 items-center justify-between">
                         <img
                           className="w-20 h-20 rounded-xl"
-                          src={cartItem?.image}
+                          src={optimizeImage(cartItem?.image, 200)}
                           alt={cartItem?.title} />
                         <span className="flex-1">{cartItem.title}</span>
                         <span>{cartItem.quantity} x ${

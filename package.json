@@ -1,6 +1,5 @@
 {
   "dependencies": {
-    "@cloudinary/url-gen": "^1.22.0",
-    "@paypal/paypal-server-sdk": "^2.5.0"
+    "@cloudinary/url-gen": "^1.22.0"
   }
 }

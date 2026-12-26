@@ -10,7 +10,9 @@ function AdminProductTile(
       <div>
         <div className="relative">
           <img
-            src={optimizeImage(product?.image, 800)}
+            srcSet={`${optimizeImage(product?.image, 400)} 400w, ${optimizeImage(product?.image, 800)} 800w`}
+            sizes="(max-width: 400px) 100vw, 384px"
+            src={optimizeImage(product?.image, 600)}
             loading="lazy"
             alt={product?.title}
             className="w-full h-[300px] object-cover rounded-t-lg"

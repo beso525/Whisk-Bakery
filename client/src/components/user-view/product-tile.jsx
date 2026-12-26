@@ -4,7 +4,7 @@ import { Button } from "../ui/button";
 import { Card, CardContent, CardFooter } from "../ui/card";
 import { optimizeImage } from "@/lib/utils";
 
-function UserProductTile({ product, handleGetProductDetails, handleAddToCart }) {
+function UserProductTile({ product, handleGetProductDetails, handleAddToCart, index }) {
 
   const handleBtnDisabled = product?.totalStock === 0;
 
@@ -13,8 +13,10 @@ function UserProductTile({ product, handleGetProductDetails, handleAddToCart }) 
       <div onClick={() => handleGetProductDetails(product?._id)} className="flex-grow">
         <div className="relative">
           <img
-            src={optimizeImage(product?.image, 800)}
-            loading="lazy"
+            srcSet={`${optimizeImage(product?.image, 400)} 400w, ${optimizeImage(product?.image, 800)} 800w`}
+            sizes="(max-width: 400px) 100vw, 384px"
+            src={optimizeImage(product?.image, 600)}
+            loading={index < 3 ? "eager" : "lazy"}
             alt={product?.title}
             className="w-full h-[300px] object-cover rounded-t-lg block"
           />

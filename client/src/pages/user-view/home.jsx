@@ -120,11 +120,12 @@ function UserHome() {
           <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6'>
             {
               featuredList && featuredList.length > 0 ?
-                featuredList.map(prodItem => (
+                featuredList.map((prodItem, prodIndex) => (
                   <UserProductTile
                     handleGetProductDetails={handleGetProductDetails}
                     product={prodItem}
                     handleAddToCart={handleAddToCart}
+                    index={prodIndex}
                   />
                 ))
                 : null
@@ -141,11 +142,12 @@ function UserHome() {
           </h2>
           <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6'>
             {
-              salesList.map(sale => (
+              salesList.map((sale, index) => (
                 <UserProductTile
                   handleGetProductDetails={handleGetProductDetails}
                   product={sale}
                   handleAddToCart={handleAddToCart}
+                  index={index}
                 />
               ))
             }

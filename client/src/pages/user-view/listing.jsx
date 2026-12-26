@@ -143,11 +143,12 @@ function UserListing() {
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 p-4">
         {
           productList && productList.length > 0 ?
-            productList.map(productItem =>
+            productList.map((productItem, productIndex) =>
               <UserProductTile
                 handleGetProductDetails={handleGetProductDetails}
                 product={productItem}
                 handleAddToCart={handleAddToCart}
+                index={productIndex}
               />) : null
         }
       </div>

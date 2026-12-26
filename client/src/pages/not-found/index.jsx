@@ -1,6 +1,8 @@
+import CantFindPic from '../../assets/cantfindpic.jpg'
+
 function NotFound() {
   return (
-    <div>Page does not exist.</div>
+    <div className="text-3xl italic">Page does not exist.</div>
   )
 }
 

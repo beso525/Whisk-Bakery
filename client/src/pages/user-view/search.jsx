@@ -91,11 +91,12 @@ function Search() {
             <h1 className="text-3xl font-bold">What are you craving?</h1> :
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
               {
-                searchResults.map(item =>
+                searchResults.map((item, searchIndex) =>
                   <UserProductTile
                     handleGetProductDetails={handleGetProductDetails}
                     handleAddToCart={handleAddToCart}
-                    product={item} />)
+                    product={item}
+                    index={searchIndex} />)
               }
             </div>
       }

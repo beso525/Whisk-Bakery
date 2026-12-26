@@ -12,39 +12,7 @@ export const displayFilteredProducts = createAsyncThunk(
     try {
       const query = new URLSearchParams({ ...filterParams });
       const result = await api.get(`/api/admin/products/get?${query}`);
-
-      const payload = result.data;
-
-      console.log(payload)
-      let rawProducts = [];
-      if (Array.isArray(payload)) {
-        rawProducts = payload;
-      } else if (payload && Array.isArray(payload.products)) {
-        rawProducts = payload.products;
-      } else if (payload && Array.isArray(payload.data)) {
-        rawProducts = payload.data;
-      } else if (payload && typeof payload === 'object') {
-        const foundArray = Object.values(payload).find(val => Array.isArray(val));
-        if (foundArray) rawProducts = foundArray;
-      }
-
-      console.log(rawProducts)
-
-      const optimizedProducts = rawProducts.map((product) => {
-        let imageUrl = product.image || product.imageUrl || product.img;
-
-        if (imageUrl && typeof imageUrl === 'string' && imageUrl.includes('://cloudinary.com')) {
-          // Explicitly updates the string schema
-          imageUrl = imageUrl.replace('/upload/', '/upload/f_auto,q_auto/');
-        }
-
-        return {
-          ...product,
-          image: imageUrl
-        };
-      });
-      console.log(optimizedProducts);
-      return optimizedProducts;
+      return result;
     } catch (error) {
       return rejectWithValue(error.response?.data || error.message);
     }

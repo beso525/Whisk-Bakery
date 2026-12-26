@@ -1,7 +1,6 @@
 const paypal = require('paypal-rest-sdk')
 
 if (!process.env.PAYPAL_CLIENT_ID || !process.env.PAYPAL_CLIENT_SECRET) {
-  console.error("paypal env missing")
 }
 
 paypal.configure({

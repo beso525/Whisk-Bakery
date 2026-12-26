@@ -1,7 +1,6 @@
 import { Button } from '@/components/ui/button';
 import slideshowOne from '../../assets/slideshow1.jpg'
 import slideshowTwo from '../../assets/slideshow2.jpg'
-// import bannerThree from '../../assets/banner3.webp'
 import { ChevronLeft, ChevronRightIcon, Cookie, Cake, Croissant, Coffee, Pizza } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { useEffect, useEffectEvent, useState } from 'react';

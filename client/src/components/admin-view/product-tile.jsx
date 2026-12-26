@@ -10,8 +10,8 @@ function AdminProductTile(
       <div>
         <div className="relative">
           <img
-            srcSet={`${optimizeImage(product?.image, 400)} 400w, ${optimizeImage(product?.image, 800)} 800w`}
-            sizes="(max-width: 400px) 100vw, 384px"
+            srcSet={[300, 400, 600, 800].map(w => `${optimizeImage(product?.image, w)} ${w}w`).join(", ")}
+            sizes="(max-width: 639px) calc(100vw - 6rem), (max-width: 1023px) 40vw, 384px"
             src={optimizeImage(product?.image, 600)}
             loading="lazy"
             alt={product?.title}

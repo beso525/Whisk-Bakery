@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import { lazy, Suspense } from 'react'
 import './App.css'
 import AuthLayout from './components/auth/layout'
@@ -32,12 +32,15 @@ function App() {
 
   const { isAuthenticated, user, isLoading } = useSelector(state => state.auth)
   const dispatch = useDispatch();
+  const pathname = useLocation();
+  const isPublic = ['/shop/home', '/shop/listing'].includes(pathname);
 
   useEffect(() => {
     dispatch(checkAuth());
   }, [dispatch])
 
-  if (isLoading) return <Skeleton className="h-[600px] w-[600px]" />
+
+  if (isLoading && !isPublic) return <Skeleton className="h-[600px] w-[600px]" />
   return (
     <div className='flex flex-col overflow-hidden bg-white'>
       <Suspense fallback={<div className='p-4'>Loading...</div>}>

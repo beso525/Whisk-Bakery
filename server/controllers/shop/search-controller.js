@@ -1,26 +1,27 @@
 const Product = require('../../models/Product')
-const searchProducts = async(req, res) => {
+const searchProducts = async (req, res) => {
   try {
 
-    const {keyword} = req.params;
+    const { keyword } = req.params;
 
-    if(!keyword || typeof keyword !== 'string') {
+    if (!keyword || typeof keyword !== 'string') {
       return res.status(400).json({
         success: false,
         message: 'Not found'
       })
     }
 
-    const regEx = new RegExp(keyword, 'i')
+    const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const regEx = new RegExp(escaped, "i");
 
     const createSearchQuery = {
-      $or : [
-        {title: regEx},
-        {description: regEx},
-        {category: regEx},
+      $or: [
+        { title: regEx },
+        { description: regEx },
+        { category: regEx },
       ]
     }
-    
+
     const searchResults = await Product.find(createSearchQuery);
 
     res.status(200).json({

@@ -1,6 +1,6 @@
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { capturePayment } from "@/store/shop/order-slice";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -13,6 +13,8 @@ function PaypalReturnPage() {
   const paymentId = params.get('paymentId')
   const payerId = params.get('PayerID')
 
+  const [failed, setFailed] = useState(false);
+
   useEffect(() => {
     if (paymentId && payerId) {
       const orderId = JSON.parse(sessionStorage.getItem('currentOrderId'))
@@ -20,6 +22,8 @@ function PaypalReturnPage() {
         if (data?.payload?.success) {
           navigate('/shop/payment-success', { state: { orderId } });
           sessionStorage.removeItem('currentOrderId')
+        } else {
+          setFailed(true);
         }
       })
     }
@@ -28,7 +32,7 @@ function PaypalReturnPage() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Processing Payment...</CardTitle>
+        <CardTitle>{failed ? "Payment failed. Please try again." : "Processing Payment "}</CardTitle>
       </CardHeader>
     </Card>
   )

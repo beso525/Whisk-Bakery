@@ -12,6 +12,7 @@ const createOrder = async (req, res) => {
       orderStatus,
       paymentMethod,
       paymentStatus,
+      totalAmount,
       orderDate,
       updateOrderDate,
       payerId

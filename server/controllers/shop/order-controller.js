@@ -23,6 +23,7 @@ const createOrder = async (req, res) => {
     const frontEndUrl = isProduction ? "https://whiskbasel.vercel.app" : "http://localhost:5173"
 
     let subtotal = 0;
+    const orderItems = [];
     const validatedItems = [];
 
     for (const item of cartItems) {
@@ -35,9 +36,26 @@ const createOrder = async (req, res) => {
         })
       }
 
+      const quantity = Number(item.quantity);
+      if (!Number.isInteger(quantity) || quantity < 1 || quantity > dbProduct.totalStock) {
+        return res.status(400).json({
+          success: false,
+          message: `Not enough stock for ${dbProduct.title}`
+        })
+      }
+
       const officialPrice = dbProduct.salePrice > 0 ? dbProduct.salePrice : dbProduct.price;
 
       subtotal += Number(officialPrice) * Number(item.quantity);
+
+      orderItems.push({
+        productId: dbProduct._id.toString(),
+        title: dbProduct.title,
+        image: dbProduct.image,
+        price: dbProduct.price,
+        salePrice: dbProduct.salePrice,
+        quantity
+      })
 
       validatedItems.push({
         name: dbProduct.title,
@@ -81,7 +99,7 @@ const createOrder = async (req, res) => {
         const newOrder = new Order({
           userId,
           cartId,
-          cartItems,
+          cartItems: orderItems,
           addressInfo,
           orderStatus,
           paymentMethod,
@@ -213,7 +231,7 @@ const getAllOrdersByDetails = async (req, res) => {
 
     const orders = await Order.findById(id)
 
-    if (!orders) {
+    if (!orders || orders.userId !== req.user.id) {
       return res.status(404).json({
         success: false,
         message: 'Order not found',

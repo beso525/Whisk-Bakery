@@ -30,6 +30,7 @@ function UserCheckout() {
       toast.warning("Please select an address");
     } else {
 
+      setIsPaymentStart(true);
       const orderData = {
         cartId: cartItems?._id,
         cartItems: cartItems.items.map(cartItem => ({
@@ -58,13 +59,7 @@ function UserCheckout() {
         payerId: ''
       }
 
-      dispatch(createNewOrder(orderData)).then((data) => {
-        if (data?.payload?.success) {
-          setIsPaymentStart(true)
-        } else {
-          setIsPaymentStart(false)
-        }
-      });
+      dispatch(createNewOrder(orderData));
     }
   }
 
@@ -109,7 +104,7 @@ function UserCheckout() {
               disabled={isCartEmpty}
               className="w-full cursor-pointer">
               {
-                isPaymentStart ? "Processing payment" : "Checkout with Paypal"
+                isPaymentStart ? "Processing payment..." : "Checkout with Paypal"
               }
             </Button>
           </div>

@@ -55,11 +55,12 @@ function Search() {
   }
 
   useEffect(() => {
-    if (keyword && keyword.trim() !== '' && keyword.trim().length > 3) {
-      setTimeout(() => {
+    if (keyword && keyword.trim() !== '') {
+      const timerId = setTimeout(() => {
         setSearchParams(new URLSearchParams(`?keyword=${keyword}`))
         dispatch(getSearchResults(keyword))
       }, 100)
+      return () => clearTimeout(timerId);
     } else {
       setSearchParams(new URLSearchParams(`?keyword=${keyword}`));
       dispatch(resetSearchResults());
@@ -69,7 +70,6 @@ function Search() {
   function handleGetProductDetails(getCurrentProductId) {
     dispatch(displayProductDetails(getCurrentProductId))
   }
-
 
   return (
     <div className="container mx-auto md:px-6 px-4 py-8">

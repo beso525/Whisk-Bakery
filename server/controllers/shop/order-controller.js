@@ -92,6 +92,8 @@ const createOrder = async (req, res) => {
 
     paypal.payment.create(create_payment_json, async (error, paymentInfo) => {
       if (error) {
+        console.error("paypal create error:", error.response || error.message);
+        console.log("Id: ", !!process.env.PAYPAL_CLIENT_ID, "secret: ", !!process.env.PAYPAL_CLIENT_SECRET);
         return res.status(500).json({
           success: false,
           message: "Error creating payment"

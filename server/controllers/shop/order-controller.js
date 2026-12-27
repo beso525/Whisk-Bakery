@@ -3,8 +3,8 @@ const Order = require('../../models/Order')
 const Cart = require('../../models/Cart')
 const Product = require('../../models/Product')
 
-const createOrder = async(req, res) => {
-  try{
+const createOrder = async (req, res) => {
+  try {
     const {
       cartId,
       cartItems,
@@ -12,10 +12,8 @@ const createOrder = async(req, res) => {
       orderStatus,
       paymentMethod,
       paymentStatus,
-      totalAmount,
       orderDate,
       updateOrderDate,
-      paymentId,
       payerId
     } = req.body;
 
@@ -32,7 +30,7 @@ const createOrder = async(req, res) => {
 
       if (!dbProduct) {
         return res.status(404).json({
-          success:false,
+          success: false,
           message: `Product ${item.title} not found`
         })
       }
@@ -49,32 +47,32 @@ const createOrder = async(req, res) => {
         quantity: item.quantity
       })
     }
-    
+
     const finalTotal = subtotal.toFixed(2);
 
     const create_payment_json = {
-      intent : 'sale',
-      payer : {
-        payment_method : 'paypal'
+      intent: 'sale',
+      payer: {
+        payment_method: 'paypal'
       },
       redirect_urls: {
-        return_url : `${frontEndUrl}/shop/paypal-return`,
-        cancel_url : `${frontEndUrl}/shop/payment-cancel`,
+        return_url: `${frontEndUrl}/shop/paypal-return`,
+        cancel_url: `${frontEndUrl}/shop/payment-cancel`,
       },
-      transactions : [
+      transactions: [
         {
-          item_list : { items : validatedItems },
+          item_list: { items: validatedItems },
           amount: {
-            currency : 'CAD',
+            currency: 'CAD',
             total: finalTotal
           },
-          description : 'Whisk Store Purchase'
+          description: 'Whisk Store Purchase'
         }
       ]
     }
 
-    paypal.payment.create(create_payment_json, async(error, paymentInfo) => {
-      if (error) {        
+    paypal.payment.create(create_payment_json, async (error, paymentInfo) => {
+      if (error) {
         return res.status(500).json({
           success: false,
           message: "Error creating payment"
@@ -88,10 +86,10 @@ const createOrder = async(req, res) => {
           orderStatus,
           paymentMethod,
           paymentStatus,
-          totalAmount,
+          totalAmount: finalTotal,
           orderDate,
           updateOrderDate,
-          paymentId,
+          paymentId: paymentInfo.id,
           payerId
         })
 
@@ -106,7 +104,7 @@ const createOrder = async(req, res) => {
         })
       }
     })
-  }catch(err) {
+  } catch (err) {
     res.status(500).json({
       success: false,
       message: "Error occured!"
@@ -114,10 +112,10 @@ const createOrder = async(req, res) => {
   }
 }
 
-const capturePayment = async(req, res) => {
-  try{
+const capturePayment = async (req, res) => {
+  try {
 
-    const {paymentId, payerId, orderId} = req.body
+    const { paymentId, payerId, orderId } = req.body
 
     let order = await Order.findById(orderId)
 
@@ -127,6 +125,25 @@ const capturePayment = async(req, res) => {
         message: "Order not found"
       })
     }
+
+    if (String(order.userId) !== req.user.id || order.paymentId !== paymentId) {
+      return res.status(403).json({
+        success: false,
+        message: "Not allowed"
+      })
+    }
+
+    if (order.paymentStatus === "paid") {
+      return res.status(400).json({
+        success: false,
+        message: "Already paid"
+      })
+    }
+
+    await new Promise((resolve, reject) => {
+      paypal.payment.execute(paymentId, { payer_id: payerId }, (err, payment) =>
+        err ? reject(err) : resolve(payment))
+    })
 
     order.paymentStatus = 'paid';
     order.orderStatus = 'confirmed';
@@ -157,7 +174,7 @@ const capturePayment = async(req, res) => {
       message: 'Order confirmed'
     })
 
-  } catch(err) {
+  } catch (err) {
     res.status(500).json({
       success: false,
       message: "Error occured!"
@@ -165,11 +182,11 @@ const capturePayment = async(req, res) => {
   }
 }
 
-const getAllOrdersByUsers = async(req,res) => {
+const getAllOrdersByUsers = async (req, res) => {
   try {
     const userId = req.user.id;
 
-    const orders = await Order.find({userId})
+    const orders = await Order.find({ userId })
 
     if (!orders.length) {
       return res.status(404).json({
@@ -182,7 +199,7 @@ const getAllOrdersByUsers = async(req,res) => {
       success: true,
       data: orders
     })
-  } catch(err) {
+  } catch (err) {
     res.status(500).json({
       success: false,
       message: "Error occured!"
@@ -190,9 +207,9 @@ const getAllOrdersByUsers = async(req,res) => {
   }
 }
 
-const getAllOrdersByDetails = async(req,res) => {
+const getAllOrdersByDetails = async (req, res) => {
   try {
-    const {id} = req.params;
+    const { id } = req.params;
 
     const orders = await Order.findById(id)
 
@@ -200,7 +217,6 @@ const getAllOrdersByDetails = async(req,res) => {
       return res.status(404).json({
         success: false,
         message: 'Order not found',
-
       })
     }
 
@@ -208,7 +224,7 @@ const getAllOrdersByDetails = async(req,res) => {
       success: true,
       data: orders
     })
-  } catch(err) {
+  } catch (err) {
     res.status(500).json({
       success: false,
       message: "Error occured!"
@@ -216,4 +232,4 @@ const getAllOrdersByDetails = async(req,res) => {
   }
 }
 
-module.exports = {createOrder, capturePayment, getAllOrdersByDetails, getAllOrdersByUsers}
+module.exports = { createOrder, capturePayment, getAllOrdersByDetails, getAllOrdersByUsers }

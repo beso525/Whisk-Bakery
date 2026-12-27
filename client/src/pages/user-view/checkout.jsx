@@ -72,7 +72,7 @@ function UserCheckout() {
     window.location.href = approvalURL;
   }
 
-  const isCartEmpty = (cartItems.length === 0);
+  const isCartEmpty = !cartItems?.items?.length;
 
   return (
     <div className="flex flex-col">

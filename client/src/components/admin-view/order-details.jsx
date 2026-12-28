@@ -35,7 +35,7 @@ function AdminOrderDetailsView({ orderDetails }) {
   return (
     <div className="grid gap-6">
       <div className="grid gap-2">
-        <strong>Order ID details</strong>
+        <DialogTitle>Order ID details</DialogTitle>
         <div className="flex mt-6 items-center justify-between">
           <p className="font-medium">Order ID</p>
           <Label>{orderDetails?._id}</Label>

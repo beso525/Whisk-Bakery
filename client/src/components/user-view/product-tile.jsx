@@ -9,7 +9,7 @@ function UserProductTile({ product, handleGetProductDetails, handleAddToCart, in
   const handleBtnDisabled = product?.totalStock === 0;
 
   return (
-    <Card className="w-full max-w-sm mx-auto pt-0 font-['noto-sans'] flex flex-col h-full">
+    <Card className="w-full max-w-sm mx-auto pt-0 flex flex-col h-full">
       <div onClick={() => handleGetProductDetails(product?._id)} className="flex-grow">
         <div className="relative">
           <img

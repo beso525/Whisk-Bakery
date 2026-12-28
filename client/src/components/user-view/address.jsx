@@ -93,7 +93,7 @@ function Address({ setCurrentSelectedAddress, selectedId }) {
 
   return <Card>
     <div className="font-bold text-2xl">Address List</div>
-    <div className="mb-5 gap-5 p-3 grid font-[noto-sans] grid-cols-1 sm:grid-cols-2">
+    <div className="mb-5 gap-5 p-3 grid grid-cols-1 sm:grid-cols-2">
       {
         addressList && addressList.length > 0 ?
           addressList.map(address =>

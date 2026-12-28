@@ -3,14 +3,13 @@ import img from '../../assets/slideshow1.jpg'
 import { useDispatch, useSelector } from 'react-redux';
 import CartContent from '@/components/user-view/cart-content';
 import { Button } from '@/components/ui/button';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { createNewOrder } from '@/store/shop/order-slice';
 import { toast } from 'sonner';
 
 function UserCheckout() {
 
   const { cartItems } = useSelector(state => state.shoppingCart)
-  const { user } = useSelector(state => state.auth);
   const { approvalURL } = useSelector(state => state.shopOrder)
   const [currentSelectedAddress, setCurrentSelectedAddress] = useState(null);
   const [isPaymentStart, setIsPaymentStart] = useState(false)
@@ -63,9 +62,11 @@ function UserCheckout() {
     }
   }
 
-  if (approvalURL) {
-    window.location.href = approvalURL;
-  }
+  useEffect(() => {
+    if (approvalURL) {
+      window.location.href = approvalURL;
+    }
+  })
 
   const isCartEmpty = !cartItems?.items?.length;
 
@@ -88,7 +89,7 @@ function UserCheckout() {
           {
             cartItems && cartItems.items && cartItems.items.length > 0 ?
               cartItems.items.map(item => (
-                <CartContent cartItem={item} />
+                <CartContent key={item._id} cartItem={item} />
               ))
               : "Cart is empty"
           }

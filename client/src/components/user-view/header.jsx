@@ -18,7 +18,7 @@ function MenuItems() {
 
   const navigate = useNavigate();
   const location = useLocation();
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [, setSearchParams] = useSearchParams();
 
   function handleNavigate(currentMenuId) {
     const currentSelection =

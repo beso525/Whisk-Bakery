@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Table, TableRow, TableHead, TableHeader, TableBody, TableCell } from "@/components/ui/table";
 import { getAllOrdersForAdmin, getOrderDetailsForAdmin, resetOrderDetails } from "@/store/auth-slice/admin/order-slice";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 function AdminOrders() {
@@ -45,27 +45,28 @@ function AdminOrders() {
             {
               orderList && orderList.length > 0 ?
                 orderList.map(list => (
-                  <><TableRow className="font-[noto-sans] text-lg">
-                    <TableCell>{list._id}</TableCell>
-                    <TableCell>{list.orderDate.split('T')[0]}</TableCell>
-                    <TableCell>
-                      <Badge
-                        className={`py-1 px-3
+                  <Fragment key={list._id}>
+                    <TableRow className="text-lg">
+                      <TableCell>{list._id}</TableCell>
+                      <TableCell>{list.orderDate.split('T')[0]}</TableCell>
+                      <TableCell>
+                        <Badge
+                          className={`py-1 px-3
                             ${list?.orderStatus ===
-                            "confirmed" ? "bg-green-500" :
-                            list?.orderStatus ===
-                              "rejected" ? "bg-red-500" :
-                              "bg-black"}`
-                        }>
-                        {list.orderStatus}
-                      </Badge>
-                    </TableCell>
-                    <TableCell>${list.totalAmount}</TableCell>
-                    <TableCell>
-                      <Button onClick={() => handleFetchOrderDetails(list?._id)}>View Details</Button>
-                    </TableCell>
-                  </TableRow>
-                  </>
+                              "confirmed" ? "bg-green-500" :
+                              list?.orderStatus ===
+                                "rejected" ? "bg-red-500" :
+                                "bg-black"}`
+                          }>
+                          {list.orderStatus}
+                        </Badge>
+                      </TableCell>
+                      <TableCell>${list.totalAmount}</TableCell>
+                      <TableCell>
+                        <Button onClick={() => handleFetchOrderDetails(list?._id)}>View Details</Button>
+                      </TableCell>
+                    </TableRow>
+                  </Fragment>
                 )) : <TableRow>
                   <TableCell colSpan={4}>No orders yet</TableCell>
                 </TableRow>

@@ -95,6 +95,7 @@ function UserHome() {
               className={`${index === currentSlide ? 'opacity-100' : 'opacity-0'} absolute top-0 left-0 w-full h-full object-cover transition-opacity duration-1000`} />
           )
         }
+        <div class="absolute inset-0 bg-black/35"></div>
         <Button className="absolute top-1/2 left-4 transform -translate-y-1/2 bg-gray/80"
           variant="outline"
           size='icon'
@@ -122,6 +123,7 @@ function UserHome() {
               featuredList && featuredList.length > 0 ?
                 featuredList.map((prodItem, prodIndex) => (
                   <UserProductTile
+                    key={prodItem._id}
                     handleGetProductDetails={handleGetProductDetails}
                     product={prodItem}
                     handleAddToCart={handleAddToCart}
@@ -144,6 +146,7 @@ function UserHome() {
             {
               salesList.map((sale, index) => (
                 <UserProductTile
+                  key={sale._id}
                   handleGetProductDetails={handleGetProductDetails}
                   product={sale}
                   handleAddToCart={handleAddToCart}
@@ -163,7 +166,7 @@ function UserHome() {
           </h2>
           <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4'>
             {
-              categories.map(categoryItem => <Card className="cursor-pointer hover:shadow-lg transition-shadow">
+              categories.map(categoryItem => <Card key={categoryItem._id} className="cursor-pointer hover:shadow-lg transition-shadow">
                 <CardContent onClick={() => handleNavigate(categoryItem, 'category')} className="flex flex-col items-center justify-center p-6">
                   <categoryItem.icon className="w-12 h-12 mb-4 text-primary" />
                   <span>{categoryItem.label}</span>

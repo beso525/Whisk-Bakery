@@ -23,7 +23,7 @@ function CartWrapper({ cartItems, setOpenCartSheet }) {
       {
         cartItems && cartItems.length > 0 ?
           cartItems.map(item =>
-            <CartContent cartItem={item} />)
+            <CartContent key={item._id} cartItem={item} />)
           : null
       }
     </div>

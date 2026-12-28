@@ -32,6 +32,7 @@ For the setup, you need Node.js, a MongoDB database, a Cloudinary account, and a
 ```
 
 2. Create a .env file and set up the following
+```env
   MONGO_URI=
   JWT_SECRET=
   PAYPAL_CLIENT_ID=
@@ -39,6 +40,7 @@ For the setup, you need Node.js, a MongoDB database, a Cloudinary account, and a
   CLOUD_API_KEY=
   CLOUD_API_SECRET=
   PORT=5000
+```
 
 3. Start the server
 ```bash

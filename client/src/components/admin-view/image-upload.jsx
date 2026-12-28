@@ -9,7 +9,6 @@ import api from "@/api";
 function ImageUpload({
   imageFile,
   setImageFile,
-  uploadedImageUrl,
   setUploadedImageUrl,
   imageLoadngState,
   setImageLoadingState,

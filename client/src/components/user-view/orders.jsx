@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { Dialog } from "../ui/dialog";
@@ -46,35 +46,36 @@ function UserOrders() {
             {
               orderList && orderList.length > 0 ?
                 orderList.map(orderItem => (
-                  <><TableRow className="font-[noto-sans] text-[18px] text-left">
-                    <TableCell>{orderItem._id}</TableCell>
-                    <TableCell>{orderItem?.orderDate.split('T')[0]}</TableCell>
-                    <TableCell>
-                      <Badge
-                        className={`py-1 px-3 tracking-wider
+                  <Fragment key={orderItem._id}>
+                    <TableRow className="text-[18px] text-left">
+                      <TableCell>{orderItem._id}</TableCell>
+                      <TableCell>{orderItem?.orderDate.split('T')[0]}</TableCell>
+                      <TableCell>
+                        <Badge
+                          className={`py-1 px-3 tracking-wider
                           ${orderItem?.orderStatus ==
-                            "confirmed" ? "bg-green-500"
-                            : orderItem?.orderStatus ==
-                              "rejected" ? "bg-red-500" :
-                              "bg-black"}`
-                        }>
-                        {orderItem?.orderStatus}
-                      </Badge>
-                    </TableCell>
-                    <TableCell>${orderItem?.totalAmount}</TableCell>
-                    <TableCell>
-                      <Dialog
-                        open={openDetailsDialog}
-                        onOpenChange={() => {
-                          setOpenDetailsDialog(false)
-                          dispatch(resetOrderDetails())
-                        }}>
-                        <Button onClick={() => handleFetchOrderDetails(orderItem?._id)}>View Details</Button>
-                        <UserOrderDetailsView orderDetails={orderDetails} />
-                      </Dialog>
-                    </TableCell>
-                  </TableRow>
-                  </>
+                              "confirmed" ? "bg-green-500"
+                              : orderItem?.orderStatus ==
+                                "rejected" ? "bg-red-500" :
+                                "bg-black"}`
+                          }>
+                          {orderItem?.orderStatus}
+                        </Badge>
+                      </TableCell>
+                      <TableCell>${orderItem?.totalAmount}</TableCell>
+                      <TableCell>
+                        <Dialog
+                          open={openDetailsDialog}
+                          onOpenChange={() => {
+                            setOpenDetailsDialog(false)
+                            dispatch(resetOrderDetails())
+                          }}>
+                          <Button onClick={() => handleFetchOrderDetails(orderItem?._id)}>View Details</Button>
+                          <UserOrderDetailsView orderDetails={orderDetails} />
+                        </Dialog>
+                      </TableCell>
+                    </TableRow>
+                  </Fragment>
                 )) :
                 <TableRow>
                   <TableCell colSpan={4}>No orders yet!</TableCell>

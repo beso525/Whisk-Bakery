@@ -12,7 +12,7 @@ import { toast } from "sonner";
 function Search() {
 
   const [keyword, setKeyword] = useState('');
-  const [searchParams, setSearchParams] = useSearchParams()
+  const [, setSearchParams] = useSearchParams()
   const [openDetailsDialog, setOpenDetailsDialog] = useState(false)
   const { searchResults } = useSelector(state => state.shopSearch)
   const { cartItems } = useSelector(state => state.shoppingCart)

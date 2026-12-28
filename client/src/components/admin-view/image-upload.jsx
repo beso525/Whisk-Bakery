@@ -10,7 +10,7 @@ function ImageUpload({
   imageFile,
   setImageFile,
   setUploadedImageUrl,
-  imageLoadngState,
+  imageLoadingState,
   setImageLoadingState,
   isEditing
 }) {
@@ -77,7 +77,7 @@ function ImageUpload({
               <UploadCloudIcon className="w-10 h-10 text-muted-foreground mb-2" />
               <span>Drag & Drop or Click to Upload</span>
             </Label>) : (
-            imageLoadngState ?
+            imageLoadingState ?
               <Skeleton className="h-10 bg-gray-100" /> :
               <div className="flex items-center justify-between">
                 <div className="flex items-center">

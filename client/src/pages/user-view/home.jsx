@@ -19,7 +19,7 @@ function UserHome() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const { productList, productDetails } = useSelector(state => state.shoppingProducts);
   const { user } = useSelector(state => state.auth);
-  const [openDetailsDialog, setOpenDetailsDialog] = useState(false);
+  const [setOpenDetailsDialog] = useState(false);
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -177,8 +177,6 @@ function UserHome() {
         </div>
       </section>
       <ProductDetailsDialog
-        open={openDetailsDialog}
-        setOpen={setOpenDetailsDialog}
         productDetails={productDetails} />
 
     </div>

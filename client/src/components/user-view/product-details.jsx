@@ -1,4 +1,3 @@
-
 import { StarIcon } from "lucide-react";
 import { Avatar, AvatarFallback } from "../ui/avatar";
 import { Button } from "../ui/button";
@@ -11,8 +10,9 @@ import { toast } from "sonner";
 import { useEffect } from "react";
 import { Badge } from "../ui/badge";
 import { optimizeImage } from "@/lib/utils";
+import { setProductDetails } from "@/store/shop/products-slice";
 
-function ProductDetailsDialog({ open, setOpen, productDetails }) {
+function ProductDetailsDialog({ productDetails }) {
 
   const dispatch = useDispatch();
   const { user } = useSelector(state => state.auth)
@@ -50,13 +50,11 @@ function ProductDetailsDialog({ open, setOpen, productDetails }) {
   }
 
   useEffect(() => {
-    return () => {
-      setOpen(false)
-    }
-  }, [setOpen])
+    dispatch(setProductDetails())
+  }, [dispatch])
 
   return (
-    <Dialog open={open} onOpenChange={setOpen} >
+    <Dialog open={Boolean(productDetails)} onOpenChange={(isOpen) => !isOpen && dispatch(setProductDetails())} >
       <DialogContent className="grid grid-cols-2 gap-8 sm:p-12 max-w-[90v2] sm:max-w-[80vw] lg:max-w-[70vw]">
         <div className="relate overflow-hidden rounded-lg">
           <img
@@ -75,7 +73,6 @@ function ProductDetailsDialog({ open, setOpen, productDetails }) {
                   ? <Badge className="absolute top-15 left-15 bg-red-500 hover:bg-red-600">Out of stock</Badge>
                   :
                   null
-
           }
         </div>
         <div>

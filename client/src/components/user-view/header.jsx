@@ -81,31 +81,37 @@ function DetailsHeader() {
             : null}
       />
     </Sheet>
+    {
+      user ? (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Avatar className={"bg-black cursor-pointer"}>
+              <AvatarFallback className="bg-black text-white font-extrabold">
+                {user?.username[0]}
+              </AvatarFallback>
+            </Avatar>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent side="right" className="w-64 mt-3 mr-1">
+            <DropdownMenuLabel>
+              Logged in as {user?.username}
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={() => navigate("/shop/account")}>
+              <UserCog className="h-4 w-4 mr-2" />
+              Account
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={() => handleLogout()}>
+              <LogOut className="mr-2 h-4 w-4" />
+              Logout
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      ) : (
+        <Button className="cursor-pointer" onClick={() => navigate("/login")}>Log in</Button>
+      )
+    }
 
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Avatar className={"bg-black cursor-pointer"}>
-          <AvatarFallback className="bg-black text-white font-extrabold">
-            {user?.username[0]}
-          </AvatarFallback>
-        </Avatar>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent side="right" className="w-64 mt-3 mr-1">
-        <DropdownMenuLabel>
-          Logged in as {user?.username}
-        </DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={() => navigate("/shop/account")}>
-          <UserCog className="h-4 w-4 mr-2" />
-          Account
-        </DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={() => handleLogout()}>
-          <LogOut className="mr-2 h-4 w-4" />
-          Logout
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
   </div >
 }
 

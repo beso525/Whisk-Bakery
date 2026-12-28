@@ -30,8 +30,8 @@ function UserListing() {
   const { user } = useSelector(state => state.auth)
   const [filters, setFilters] = useState(JSON.parse(sessionStorage.getItem("filters")) || {});
   const [sort, setSort] = useState("price-lowhigh");
-  const [searchParams, setSearchParams] = useSearchParams();
-  const [openDetailsDialog, setOpenDetailsDialog] = useState(false);
+  const [setSearchParams] = useSearchParams();
+  const [setOpenDetailsDialog] = useState(false);
   const { cartItems } = useSelector(state => state.shoppingCart)
 
   function handleSort(value) {
@@ -153,7 +153,7 @@ function UserListing() {
         }
       </div>
     </div>
-    <ProductDetailsDialog open={openDetailsDialog} setOpen={setOpenDetailsDialog} productDetails={productDetails} />
+    <ProductDetailsDialog productDetails={productDetails} />
   </div>
 
 }

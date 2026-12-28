@@ -21,12 +21,12 @@ const handleImageUpload = async (req, res) => {
 
 const getFilteredProducts = async (req, res) => {
   try {
-    const {category = []} = req.query;
-    
+    const { category = [] } = req.query;
+
     let filters = {};
 
     if (category.length) {
-      filters.category = {$in: category.split(',')}
+      filters.category = { $in: category.split(',') }
     }
     const products = await Product.find(filters);
 
@@ -47,22 +47,19 @@ const getFilteredProducts = async (req, res) => {
 const addProduct = async (req, res) => {
   try {
     const {
-      image, 
-      title, 
-      description, 
-      category, 
+      image,
+      title,
+      description,
+      category,
       dietary,
       unit,
-      price, 
-      salePrice, 
+      price,
+      salePrice,
       totalStock
     } = req.body;
 
-    const imageUrl = cloudinaryResponse.secure_url;
-
-    const optimizedImageUrl = imageUrl.replace("/upload/", "/upload/f_auto,q_auto/");
     const newProduct = new Product({
-      image: optimizedImageUrl, title, description, category, dietary, unit, price, salePrice, totalStock
+      image: image, title, description, category, dietary, unit, price, salePrice, totalStock
     })
 
     await newProduct.save();
@@ -79,7 +76,7 @@ const addProduct = async (req, res) => {
 }
 
 // fetch product
-const fetchProduct = async(req, res) => {
+const fetchProduct = async (req, res) => {
   try {
     const getProducts = await Product.find({});
     res.status(200).json({
@@ -97,17 +94,17 @@ const fetchProduct = async(req, res) => {
 // edit product
 const editProduct = async (req, res) => {
   try {
-    const {id} = req.params;
+    const { id } = req.params;
 
     const {
-      image, 
-      title, 
-      description, 
-      category, 
+      image,
+      title,
+      description,
+      category,
       dietary,
       unit,
-      price, 
-      salePrice, 
+      price,
+      salePrice,
       totalStock
     } = req.body;
 
@@ -143,14 +140,14 @@ const editProduct = async (req, res) => {
 // delete product
 const deleteProduct = async (req, res) => {
   try {
-    const {id} = req.params;
+    const { id } = req.params;
     const findProduct = await Product.findByIdAndDelete(id);
 
-    if (!findProduct) 
+    if (!findProduct)
       return res.status(404).json({
-      success: false,
-      message: "404 Not Found"
-    });
+        success: false,
+        message: "404 Not Found"
+      });
 
     res.status(200).json({
       success: true,
@@ -164,4 +161,4 @@ const deleteProduct = async (req, res) => {
   }
 }
 
-module.exports = {handleImageUpload, getFilteredProducts, addProduct, fetchProduct, editProduct, deleteProduct};
+module.exports = { handleImageUpload, getFilteredProducts, addProduct, fetchProduct, editProduct, deleteProduct };
